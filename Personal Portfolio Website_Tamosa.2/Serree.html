@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serree Tamosa • Cadet & Portfolio Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SPLIT HERO HEADER (#home) -->
+  <header class="hero-banner" id="home">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">GRADE 11 TECH-PRO-ICT • TERM 2 PORTFOLIO</span>
+        <h1>JOSHE SERREE TAMOSA</h1>
+        <p class="hero-lead">18 years old • Future Air Force • Basketball, Gym & Online Gaming</p>
+        <div id="greeting-pill" class="status-chip">Initializing...</div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-label">PROJECT SUBMISSION WINDOW</div>
+        <div class="panel-sub">Due Dec 5, 2026 • 11:59 PM</div>
+        <div id="countdown-readout" class="countdown-digits">00d : 00h : 00m : 00s</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="top-nav" id="topnav">
+    <div class="nav-wrap">
+      <a href="#home">Home</a>
+      <a href="#profile">Profile</a>
+      <a href="#family">Family</a>
+      <a href="#og-friends">OG Friends</a>
+      <a href="#shs-circle">SHS Circle</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#ambition">Air Force Goal</a>
+      <a href="#games-lab">Games & Edu Quiz</a>
+      <a href="#reflection">Term 2</a>
+      <a href="#qa-guestbook">Q&A & Notes</a>
+      <button type="button" class="nav-mode-btn" onclick="toggleThemeMode()">🌓 Dark/Light</button>
+    </div>
+  </nav>
+
+  <!-- FULL-SCREEN WORKSPACE (Left Main Content + Right Sidebar) -->
+  <main class="workspace-grid">
+
+    <!-- LEFT MAIN CONTENT COLUMN -->
+    <div class="content-col">
+
+      <!-- PROFILE -->
+      <section class="box-card" id="profile">
+        <div class="section-head">
+          <h2>About Joshe Serree Tamosa</h2>
+          <span class="badge-pill">Profile</span>
+        </div>
+        <div class="media-box">
+          <img src="me.jpg" alt="Joshe Serree Tamosa Banner" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="img-fallback">[Add me.jpg]</div>
+        </div>
+        <div class="spec-strip">
+          <div><strong>Name:</strong> Joshe Serree Tamosa</div>
+          <div><strong>Age:</strong> 18 Years Old</div>
+          <div><strong>Strand:</strong> Grade 11 Tech-Pro-ICT</div>
+          <div><strong>Location:</strong> Calamba, Laguna</div>
+        </div>
+        <p>I am an 18-year-old Senior High School student from Calamba, Laguna. I enjoy balancing physical training through basketball and the gym with strategic online games. Discipline, loyalty, and steady self-improvement guide how I handle school and personal goals.</p>
+        <button type="button" class="action-btn" onclick="cycleFact()">⚡ Next Quick Fact</button>
+        <p id="fact-output" class="fact-line"></p>
+      </section>
+
+      <!-- FAMILY (WITH SLIDESHOW & LIGHTBOX) -->
+      <section class="box-card" id="family">
+        <div class="section-head">
+          <h2>Family</h2>
+          <span class="badge-pill">Family Slideshow</span>
+        </div>
+        <p>My family supports me through school pressure, workouts, and long-term plans. They keep me grounded, accountable, and motivated to aim higher.</p>
+
+        <div class="carousel-shell" id="family-carousel">
+          <div class="carousel-item">
+            <span class="carousel-counter">1 / 3</span>
+            <img src="family.jpg" alt="Family — Constant Support & Guidance" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback">[Add family.jpg]</div>
+            <div class="carousel-caption">Home in Calamba — Where Every Day Starts & Ends</div>
+          </div>
+
+          <div class="carousel-item">
+            <span class="carousel-counter">2 / 3</span>
+            <img src="family2.jpg" alt="Family — Home Moments in Calamba" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback">[Add family2.jpg]</div>
+            <div class="carousel-caption">Family Bond — Support, Guidance & Discipline</div>
+          </div>
+
+          <div class="carousel-item">
+            <span class="carousel-counter">3 / 3</span>
+            <img src="family3.jpg" alt="Family — Milestones & Encouragement" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback">[Add family3.jpg]</div>
+            <div class="carousel-caption">Motivation — Pushing Toward Bigger Goals Together</div>
+          </div>
+
+          <button type="button" class="carousel-btn prev-btn" onclick="stepFamilySlide(-1)">&#10094;</button>
+          <button type="button" class="carousel-btn next-btn" onclick="stepFamilySlide(1)">&#10095;</button>
+        </div>
+
+        <div class="carousel-dots" id="family-dots">
+          <button type="button" class="dot-btn active-dot" onclick="jumpFamilySlide(0)"></button>
+          <button type="button" class="dot-btn" onclick="jumpFamilySlide(1)"></button>
+          <button type="button" class="dot-btn" onclick="jumpFamilySlide(2)"></button>
+        </div>
+
+        <div class="card-flip-row">
+          <div class="flip-tile" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-box">
+              <div class="flip-face front-face">
+                <strong>👨‍👩‍👦 Parents</strong>
+                <small>Click to flip</small>
+              </div>
+              <div class="flip-face back-face">
+                <p>Teach me discipline, respect, and staying steady under pressure.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-tile" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-box">
+              <div class="flip-face front-face">
+                <strong>🤝 Siblings</strong>
+                <small>Click to flip</small>
+              </div>
+              <div class="flip-face back-face">
+                <p>Shared laughs, daily school grind, and solid backup at home.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-tile" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-box">
+              <div class="flip-face front-face">
+                <strong>🏠 Calamba Home</strong>
+                <small>Click to flip</small>
+              </div>
+              <div class="flip-face back-face">
+                <p>Where I rest and reset after gym sessions and classes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OG FRIENDS -->
+      <section class="box-card" id="og-friends">
+        <div class="section-head">
+          <h2>OG Friends</h2>
+          <span class="badge-pill">Day Ones</span>
+        </div>
+        <div class="media-box">
+          <img src="friends.jpg" alt="OG Friends" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="img-fallback">[Add friends.jpg]</div>
+        </div>
+        <p>My <strong>OG friends</strong> are the crew that has been solid from the start. Whether we are talking life plans, joking around, or teaming up in games, their loyalty and energy always stand out.</p>
+      </section>
+
+      <!-- OTHER CIRCLE: NEW SHS CLASSMATES THIS YEAR -->
+      <section class="box-card" id="shs-circle">
+        <div class="section-head">
+          <h2>Other Circle • New SHS Classmates</h2>
+          <span class="badge-pill">This School Year</span>
+        </div>
+        <div class="media-box">
+          <img src="circle.jpg" alt="New SHS Classmates This Year" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="img-fallback">[Add circle.jpg]</div>
+        </div>
+        <p>My other circle includes my <strong>new classmates this year in Senior High School</strong>. Working together on activities, sharing classroom moments, and building new friendships has made this school year memorable.</p>
+      </section>
+
+      <!-- HOBBIES 3-SLIDE SHOWCASE -->
+      <section class="box-card" id="hobbies">
+        <div class="section-head">
+          <h2>Hobbies: Basketball, Gym & Online Games</h2>
+          <span class="badge-pill">3-Slide Gallery</span>
+        </div>
+
+        <div class="carousel-shell" id="serree-carousel">
+          <div class="carousel-item">
+            <span class="carousel-counter">1 / 3</span>
+            <img src="hobbies.jpg" alt="Basketball — Agility, Teamwork & Competitive Matches" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback">[Add hobbies.jpg]</div>
+            <div class="carousel-caption">Basketball — Agility, Teamwork & Competitive Matches</div>
+          </div>
+
+          <div class="carousel-item">
+            <span class="carousel-counter">2 / 3</span>
+            <img src="hobbies2.jpg" alt="Gym — Strength, Endurance & Consistency" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback">[Add hobbies2.jpg]</div>
+            <div class="carousel-caption">Gym — Strength, Endurance & Consistency</div>
+          </div>
+
+          <div class="carousel-item">
+            <span class="carousel-counter">3 / 3</span>
+            <img src="hobbies3.jpg" alt="Online Games — Focus, Quick Decisions & Squad Play" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback">[Add hobbies3.jpg]</div>
+            <div class="carousel-caption">Online Games — Focus, Quick Decisions & Squad Play</div>
+          </div>
+
+          <button type="button" class="carousel-btn prev-btn" onclick="stepSlide(-1)">&#10094;</button>
+          <button type="button" class="carousel-btn next-btn" onclick="stepSlide(1)">&#10095;</button>
+        </div>
+
+        <div class="carousel-dots" id="hobby-dots">
+          <button type="button" class="dot-btn active-dot" onclick="jumpSlide(0)"></button>
+          <button type="button" class="dot-btn" onclick="jumpSlide(1)"></button>
+          <button type="button" class="dot-btn" onclick="jumpSlide(2)"></button>
+        </div>
+
+        <div class="chip-group">
+          <span class="skill-chip">🏀 Basketball</span>
+          <span class="skill-chip">🏋️ Gym</span>
+          <span class="skill-chip">🎮 Online Games</span>
+        </div>
+        <p>Playing <strong>basketball</strong>, working out at the <strong>gym</strong>, and playing <strong>online games</strong> keep me active, focused, and recharged outside schoolwork.</p>
+      </section>
+
+      <!-- AIR FORCE AMBITION -->
+      <section class="box-card" id="ambition">
+        <div class="section-head">
+          <h2>Dream: Joining the Air Force Someday</h2>
+          <span class="badge-pill">Future Goal</span>
+        </div>
+        <div class="media-box">
+          <img src="dreams.jpg" alt="Future Air Force Dream" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="img-fallback">[Add dreams.jpg]</div>
+        </div>
+        <p>My goal is to become part of the <strong>Air Force</strong> someday. I want to build strong physical conditioning, mental sharpness, and discipline now so I am ready to serve with pride and make my family proud.</p>
+      </section>
+
+      <!-- FAVORITE GAMES & EDUCATIONAL GAME -->
+      <section class="box-card" id="games-lab">
+        <div class="section-head">
+          <h2>Favorite Games & Air/Flight Edu Game</h2>
+          <span class="badge-pill">ML • CODM • Roblox + Quiz</span>
+        </div>
+        <p>My favorite online games to play are <strong>ML (Mobile Legends)</strong>, <strong>CODM (Call of Duty: Mobile)</strong>, and <strong>Roblox</strong>—great for teamwork, quick reflexes, and fun sessions with friends.</p>
+
+        <!-- Educational Game: Air Force & Aviation Readiness Challenge -->
+        <div class="edu-game-box">
+          <div class="edu-header">
+            <h3>✈️ Sky & Readiness Educational Challenge</h3>
+            <span id="edu-score-badge" class="score-pill">Score: 0 / 5</span>
+          </div>
+          <p class="edu-sub">Test flight/aviation basics, discipline habits, and squad teamwork!</p>
+          <div id="edu-question-text" class="edu-question"></div>
+          <div id="edu-choices" class="edu-choices"></div>
+          <p id="edu-feedback" class="edu-feedback"></p>
+          <div class="edu-controls">
+            <button type="button" id="edu-next-btn" class="action-btn" onclick="nextEduQuestion()">Next Question</button>
+            <button type="button" class="secondary-btn" onclick="resetEduGame()">Restart Game</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TERM 2 LESSONS -->
+      <section class="box-card" id="reflection">
+        <div class="section-head">
+          <h2>Term 2 Web Development Lessons</h2>
+          <span class="badge-pill">Takeaways</span>
+        </div>
+        <ul class="clean-list">
+          <li><strong>HTML:</strong> Structuring clean sections, navigation, forms, and media containers.</li>
+          <li><strong>CSS:</strong> Controlling layouts, colors, spacing, hover states, and mobile responsiveness.</li>
+          <li><strong>JavaScript:</strong> Adding interactive slideshows, lightboxes, theme switchers, timers, and educational quizzes.</li>
+        </ul>
+      </section>
+
+      <!-- FAQ & GUESTBOOK -->
+      <section class="box-card" id="qa-guestbook">
+        <div class="section-head">
+          <h2>Q&A & Guestbook</h2>
+          <span class="badge-pill">Interactive</span>
+        </div>
+
+        <div class="qa-block">
+          <button type="button" class="qa-btn" onclick="toggleQa(this)">Why do you want to join the Air Force someday?</button>
+          <div class="qa-panel">I admire the discipline, teamwork, and service in the Air Force and want a career with purpose.</div>
+        </div>
+        <div class="qa-block">
+          <button type="button" class="qa-btn" onclick="toggleQa(this)">Which games do you play most?</button>
+          <div class="qa-panel">ML, CODM, and Roblox are my favorite games to play when I have free time.</div>
+        </div>
+
+        <form class="note-form" onsubmit="submitGuestNote(event)">
+          <h4>Sign the Guestbook</h4>
+          <input type="text" id="note-name" placeholder="Your name" required />
+          <input type="text" id="note-text" placeholder="Write a quick message..." required />
+          <button type="submit" class="action-btn">Send Note</button>
+        </form>
+        <ul id="note-feed" class="note-feed"></ul>
+      </section>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR COLUMN -->
+    <aside class="sidebar-col">
+      <div class="box-card spotlight-card">
+        <div class="avatar-frame">
+          <img src="avatar.jpg" alt="Joshe Serree Tamosa" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="img-fallback">[avatar.jpg]</div>
+        </div>
+        <h2>Joshe Serree Tamosa</h2>
+        <p class="role-line">18 • Calamba, Laguna</p>
+        <p class="bio-short">Focused on discipline, basketball, gym workouts, ML, CODM, and Roblox—aiming for the Air Force someday.</p>
+        <button type="button" class="action-btn full-btn" onclick="greetVisitor()">👋 Greet Serree</button>
+      </div>
+
+      <div class="box-card">
+        <h3>Accent Theme</h3>
+        <p class="hint-text">Switch highlight color:</p>
+        <div class="swatch-row">
+          <button type="button" class="color-dot" style="background:#059669;" onclick="applyAccent('#059669','#064e3b')" title="Emerald"></button>
+          <button type="button" class="color-dot" style="background:#d97706;" onclick="applyAccent('#d97706','#78350f')" title="Amber"></button>
+          <button type="button" class="color-dot" style="background:#0284c7;" onclick="applyAccent('#0284c7','#0c4a6e')" title="Sky"></button>
+          <button type="button" class="color-dot" style="background:#e11d48;" onclick="applyAccent('#e11d48','#881337')" title="Crimson"></button>
+        </div>
+      </div>
+
+      <div class="box-card">
+        <h3>Photo Snapshots (Click to Zoom)</h3>
+        <div class="snap-stack">
+          <div class="snap-tile">
+            <img src="memory1.jpg" alt="Snapshot 1 — Moving up with Friends" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span>[memory1.jpg]</span>
+          </div>
+          <div class="snap-tile">
+            <img src="memory2.jpg" alt="Snapshot 2 — Cute pics with friends" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span>[memory2.jpg]</span>
+          </div>
+          <div class="snap-tile">
+            <img src="memory3.jpg" alt="Snapshot 3 — Me posting" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span>[memory3.jpg]</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-card">
+        <h3>Jump To</h3>
+        <ul class="jump-list">
+          <li><a href="#profile">Who Is Serree?</a></li>
+          <li><a href="#family">Family Slideshow</a></li>
+          <li><a href="#hobbies">Hobbies Slideshow</a></li>
+          <li><a href="#ambition">Future Air Force</a></li>
+          <li><a href="#games-lab">Air & Flight Edu Game</a></li>
+          <li><a href="#qa-guestbook">FAQ & Guestbook</a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="lightbox-backdrop" onclick="handleBackdropClick(event)">
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <button type="button" class="action-btn" onclick="triggerCelebrate()">🎉 Celebrate!</button>
+    <p id="celebrate-msg" class="celebrate-msg"></p>
+    <p>&copy; 2026 <strong>Joshe Serree Tamosa</strong> • Personal Portfolio</p>
+    <p class="footer-meta">Barangay Looc, Calamba, Laguna • 0950-343-9789</p>
+  </footer>
+
+  <script>
+    // Greeting & Countdown
+    window.addEventListener("DOMContentLoaded", () => {
+      const hr = new Date().getHours();
+      const pill = document.getElementById("greeting-pill");
+      if (hr < 12) pill.textContent = "☀️ Good Morning • Serree's Space";
+      else if (hr < 18) pill.textContent = "🌤️ Good Afternoon • Serree's Space";
+      else pill.textContent = "🌙 Good Evening • Serree's Space";
+
+      updateTimer();
+      renderFamilySlide(0);
+      renderSlide(0);
+      renderEduQuestion();
+    });
+
+    function updateTimer() {
+      const due = new Date("2026-12-05T23:59:00").getTime();
+      const left = Math.max(0, due - Date.now());
+      const d = Math.floor(left / 86400000);
+      const h = Math.floor((left / 3600000) % 24);
+      const m = Math.floor((left / 60000) % 60);
+      const s = Math.floor((left / 1000) % 60);
+      const el = document.getElementById("countdown-readout");
+      if (el) el.textContent = `${d}d : ${h}h : ${m}m : ${s}s`;
+    }
+    setInterval(updateTimer, 1000);
+
+    function greetVisitor() {
+      const who = prompt("Hey! I'm Serree. What's your name?");
+      if (who && who.trim()) {
+        alert("Nice to meet you, " + who.trim() + "! Thanks for visiting Serree's portfolio.");
+      } else {
+        alert("Thanks for checking out my portfolio!");
+      }
+    }
+
+    const serreeFacts = [
+      "Dreaming of joining the Air Force someday and building strength and discipline along the way.",
+      "Basketball and gym sessions keep my energy high, while online games help me unwind.",
+      "My go-to online games are ML, CODM, and Roblox!",
+      "I built this interactive portfolio with HTML, CSS, and JavaScript."
+    ];
+    let factIdx = 0;
+    function cycleFact() {
+      document.getElementById("fact-output").textContent = "✈️ " + serreeFacts[factIdx];
+      factIdx = (factIdx + 1) % serreeFacts.length;
+    }
+
+    function toggleThemeMode() {
+      document.body.classList.toggle("dark-theme");
+    }
+
+    function applyAccent(primary, dark) {
+      document.documentElement.style.setProperty("--primary", primary);
+      document.documentElement.style.setProperty("--primary-dark", dark);
+    }
+
+    // Family Slideshow
+    let familyIdx = 0;
+    function renderFamilySlide(n) {
+      const items = document.querySelectorAll("#family-carousel .carousel-item");
+      const dots = document.querySelectorAll("#family-dots .dot-btn");
+      if (!items.length) return;
+      familyIdx = (n + items.length) % items.length;
+      items.forEach((el, i) => {
+        el.style.display = i === familyIdx ? "block" : "none";
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active-dot", i === familyIdx);
+      });
+    }
+    function stepFamilySlide(delta) {
+      renderFamilySlide(familyIdx + delta);
+    }
+    function jumpFamilySlide(index) {
+      renderFamilySlide(index);
+    }
+
+    // Hobbies 3-Slide Carousel
+    let slideIdx = 0;
+    function renderSlide(n) {
+      const items = document.querySelectorAll("#serree-carousel .carousel-item");
+      const dots = document.querySelectorAll("#hobby-dots .dot-btn");
+      if (!items.length) return;
+      slideIdx = (n + items.length) % items.length;
+      items.forEach((el, i) => {
+        el.style.display = i === slideIdx ? "block" : "none";
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active-dot", i === slideIdx);
+      });
+    }
+    function stepSlide(delta) {
+      renderSlide(slideIdx + delta);
+    }
+    function jumpSlide(index) {
+      renderSlide(index);
+    }
+
+    // Lightbox Modal
+    function openLightbox(src, caption) {
+      if (!src) return;
+      const modal = document.getElementById("lightbox-modal");
+      const img = document.getElementById("lightbox-img");
+      const cap = document.getElementById("lightbox-caption");
+      img.src = src;
+      img.alt = caption || "Preview";
+      cap.textContent = caption || "";
+      modal.classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox-modal").classList.remove("open");
+    }
+    function handleBackdropClick(e) {
+      if (e.target.id === "lightbox-modal") closeLightbox();
+    }
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // Educational Game: Sky & Readiness Challenge
+    const eduBank = [
+      {
+        q: "1. Which four basic forces act on an airplane in flight?",
+        choices: [
+          "Lift, Weight (Gravity), Thrust, and Drag",
+          "Friction, Magnetism, Pressure, and Inertia",
+          "Lift, Tension, Voltage, and Buoyancy"
+        ],
+        answer: 0,
+        explain: "Lift raises the aircraft, Weight pulls it down, Thrust moves it forward, and Drag resists motion."
+      },
+      {
+        q: "2. What is the main purpose of an aircraft's wings generating lift?",
+        choices: [
+          "To cool down the cockpit cabin",
+          "To overcome gravity and keep the aircraft airborne",
+          "To replace the landing gear during takeoff"
+        ],
+        answer: 1,
+        explain: "Lift counters downward weight/gravity so the aircraft can climb and stay in the air."
+      },
+      {
+        q: "3. Which habit best supports long-term readiness for an Air Force goal?",
+        choices: [
+          "Skipping sleep and ignoring physical fitness",
+          "Consistent physical conditioning, discipline, and studying",
+          "Relying only on luck during training"
+        ],
+        answer: 1,
+        explain: "Steady training, discipline, and learning build real readiness over time."
+      },
+      {
+        q: "4. In squad play or team missions, what makes a team perform best?",
+        choices: [
+          "Clear communication, awareness, and coordination",
+          "Playing alone and ignoring teammates",
+          "Panicking whenever a plan changes"
+        ],
+        answer: 0,
+        explain: "Clear callouts and teamwork keep everyone aligned in both games and real missions."
+      },
+      {
+        q: "5. Which instrument/system helps pilots and operators detect objects and track distance/direction?",
+        choices: [
+          "Radar",
+          "Thermometer",
+          "Stapler"
+        ],
+        answer: 0,
+        explain: "Radar uses radio waves to detect objects and determine range, angle, or velocity."
+      }
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderEduQuestion() {
+      const item = eduBank[qIndex];
+      answered = false;
+      document.getElementById("edu-score-badge").textContent = `Score: ${score} / ${eduBank.length}`;
+      document.getElementById("edu-question-text").textContent = item.q;
+      document.getElementById("edu-feedback").textContent = "";
+      document.getElementById("edu-next-btn").textContent =
+        qIndex === eduBank.length - 1 ? "Finish Quiz" : "Next Question";
+
+      const choicesBox = document.getElementById("edu-choices");
+      choicesBox.innerHTML = "";
+      item.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = choiceText;
+        btn.onclick = () => selectChoice(idx, btn);
+        choicesBox.appendChild(btn);
+      });
+    }
+
+    function selectChoice(idx, clickedBtn) {
+      if (answered) return;
+      answered = true;
+      const item = eduBank[qIndex];
+      const allBtns = document.querySelectorAll("#edu-choices .choice-btn");
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.answer) b.classList.add("correct-choice");
+      });
+
+      const fb = document.getElementById("edu-feedback");
+      if (idx === item.answer) {
+        score++;
+        clickedBtn.classList.add("correct-choice");
+        fb.textContent = "✅ Correct! " + item.explain;
+      } else {
+        clickedBtn.classList.add("wrong-choice");
+        fb.textContent = "❌ Not quite. " + item.explain;
+      }
+      document.getElementById("edu-score-badge").textContent = `Score: ${score} / ${eduBank.length}`;
+    }
+
+    function nextEduQuestion() {
+      if (qIndex < eduBank.length - 1) {
+        qIndex++;
+        renderEduQuestion();
+      } else {
+        document.getElementById("edu-question-text").textContent =
+          `Mission Complete! Final Score: ${score} out of ${eduBank.length}.`;
+        document.getElementById("edu-choices").innerHTML = "";
+        document.getElementById("edu-feedback").textContent =
+          score >= 4
+            ? "🏅 Great flight readiness! Strong focus and teamwork."
+            : "✈️ Good run! Hit 'Restart Game' to try for a higher score.";
+        document.getElementById("edu-next-btn").textContent = "Completed";
+      }
+    }
+
+    function resetEduGame() {
+      qIndex = 0;
+      score = 0;
+      answered = false;
+      renderEduQuestion();
+    }
+
+    // FAQ & Guestbook
+    function toggleQa(btn) {
+      btn.nextElementSibling.classList.toggle("open");
+    }
+
+    function submitGuestNote(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById("note-name");
+      const msgEl = document.getElementById("note-text");
+      const feed = document.getElementById("note-feed");
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${safeText(nameEl.value.trim())}:</strong> ${safeText(msgEl.value.trim())}`;
+      feed.prepend(li);
+      nameEl.value = "";
+      msgEl.value = "";
+    }
+
+    function safeText(str) {
+      return str.replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function triggerCelebrate() {
+      document.getElementById("celebrate-msg").textContent =
+        "🎉 Solid work, Serree! Portfolio ready for review!";
+    }
+  </script>
+
+</body>
+</html>
